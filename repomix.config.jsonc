@@ -45,6 +45,14 @@
       // "**/*.test.ts"
     ]
   },
+  // Phase 3: selectively compress matched files (strip implementation, keep signatures)
+  // while all other included files are output in full.
+  "compress": {
+    "usePatterns": true,
+    "patterns": [
+      "tests/**/*"     // Compress test files — signatures are enough for AI context
+    ]
+  },
   "security": {
     "enableSecurityCheck": true
   },
