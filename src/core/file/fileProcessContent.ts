@@ -3,6 +3,7 @@ import { logger } from '../../shared/logger.js';
 import { parseFile } from '../treeSitter/parseFile.js';
 import { getFileManipulator } from './fileManipulate.js';
 import type { RawFile } from './fileTypes.js';
+import { shouldCompress } from './shouldCompress.js';
 import { truncateBase64Content } from './truncateBase64.js';
 
 /**
@@ -39,7 +40,7 @@ export const processContent = async (rawFile: RawFile, config: RepomixConfigMerg
 
   processedContent = processedContent.trim();
 
-  if (config.output.compress) {
+  if (shouldCompress(rawFile.path, config)) {
     try {
       const parsedContent = await parseFile(processedContent, rawFile.path, config);
       if (parsedContent === undefined) {

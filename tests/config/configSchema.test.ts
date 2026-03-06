@@ -130,6 +130,10 @@ describe('configSchema', () => {
           useDefaultPatterns: true,
           customPatterns: [],
         },
+        compress: {
+          usePatterns: true,
+          patterns: [],
+        },
         security: {
           enableSecurityCheck: true,
         },
@@ -234,6 +238,10 @@ describe('configSchema', () => {
           useDotIgnore: true,
           useDefaultPatterns: true,
           customPatterns: ['*.log'],
+        },
+        compress: {
+          usePatterns: true,
+          patterns: ['tests/**/*'],
         },
         security: {
           enableSecurityCheck: true,

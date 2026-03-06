@@ -220,6 +220,16 @@ export const mergeConfigs = (
         ...(cliConfig.ignore?.customPatterns || []),
       ],
     },
+    compress: {
+      ...baseConfig.compress,
+      ...fileConfig.compress,
+      ...cliConfig.compress,
+      patterns: [
+        ...(baseConfig.compress.patterns || []),
+        ...(fileConfig.compress?.patterns || []),
+        ...(cliConfig.compress?.patterns || []),
+      ],
+    },
     security: {
       ...baseConfig.security,
       ...fileConfig.security,

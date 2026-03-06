@@ -62,6 +62,12 @@ export const repomixConfigBaseSchema = z.object({
       customPatterns: z.array(z.string()).optional(),
     })
     .optional(),
+  compress: z
+    .object({
+      usePatterns: z.boolean().optional(),
+      patterns: z.array(z.string()).optional(),
+    })
+    .optional(),
   security: z
     .object({
       enableSecurityCheck: z.boolean().optional(),
@@ -118,6 +124,10 @@ export const repomixConfigDefaultSchema = z.object({
     useDefaultPatterns: z.boolean().default(true),
     customPatterns: z.array(z.string()).default([]),
   }),
+  compress: z.object({
+    usePatterns: z.boolean().default(true),
+    patterns: z.array(z.string()).default([]),
+  }),
   security: z.object({
     enableSecurityCheck: z.boolean().default(true),
   }),
@@ -167,6 +177,7 @@ export const defaultConfig = repomixConfigDefaultSchema.parse({
     git: {},
   },
   ignore: {},
+  compress: {},
   security: {},
   tokenCount: {},
 });
